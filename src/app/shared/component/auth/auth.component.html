@@ -1,0 +1,121 @@
+<main class="main">
+    <div class="card ">
+        <div class="card-body bg-dark">
+            <h2 class="font-weight-bold text-white">{{allReadyHasAccount ? 'Log-In' : 'Sign-Up'}}</h2>
+         <ng-container *ngIf="allReadyHasAccount">
+               <form #logInForm="ngForm" (ngSubmit)="onLogin()" >
+         
+                <div class="form-group text-white">
+                <label for="email">Email*</label>
+                <!-- <input 
+                 ngModel
+                 name="email"
+                 #logInemail="ngModel"
+                type="text" class="form-control"> -->
+                <input
+              ngModel
+              name="email"
+              #logInemail="ngModel"
+              type="email"
+              class="form-control"
+              required
+              pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$"
+              placeholder="Enter your Gmail">
+               <div *ngIf="logInemail.invalid && logInemail.touched" class="text-danger">
+                  Please enter a valid Gmail address
+                </div>
+             </div>
+
+
+               <div class="form-group text-white">
+                <label for="password">PassWord*</label>
+                <!-- <input 
+                 ngModel
+                 name="password"
+                 #logInpassword="ngModel"
+                type="text" class="form-control"> -->
+                    <input 
+             ngModel
+             name="password"
+            #logInpassword="ngModel"
+            type="password"
+            class="form-control"
+            required
+            minlength="6"
+           pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$"
+           placeholder="Enter your password">
+        <div *ngIf="logInpassword.invalid && logInpassword.touched" class="text-info">
+            Password must have at least 6 characters, one uppercase, one lowercase, one number, and one special character
+         </div>
+             </div>
+   
+              <button mat-raised-button color="accent" class="mb-3" >Log In</button>
+            </form>
+    
+            <a  href ="Javascript:;"
+             (click)="allReadyHasAccount = false"
+             class=" btn btn-link" class="text-white" >Don't Have Account</a>
+         </ng-container>
+        
+
+            <ng-container *ngIf="!allReadyHasAccount">
+                <form #SignUpForm="ngForm"  (ngSubmit)="onSignUp()">
+              <div class="form-group text-white">
+                <label for="SignUpEmail">Email</label>
+                <!-- <input
+                ngModel
+                #SignUpEmail="ngModel"
+                type="text" class="form-control"> -->
+             <input
+                ngModel
+                name="SignUpEmail"
+                #SignUpEmail="ngModel" type="email"
+                 class="form-control"
+                 required
+                pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" placeholder="Enter your Gmail">
+              <div *ngIf="SignUpEmail.invalid && SignUpEmail.touched" class="text-danger">
+               Please enter a valid Gmail address
+              </div>
+            </div>
+
+                 <div class="form-group text-white  ">
+                <label for="SignUpPassword">PassWord</label>
+                <!-- <input
+                 ngModel
+                #SignUpEmail="ngModel"
+                type="text" class="form-control"> -->
+
+                <input
+                ngModel name="SignUpPassword"
+                #SignUpPassword="ngModel"   type="password"  class="form-control"
+                required
+                minlength="6"
+                pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$"
+                placeholder="Enter your password">
+        <div *ngIf="SignUpPassword.invalid && SignUpPassword.touched" class="text-info">
+             Password must have at least 6 characters, one uppercase, one lowercase, one number, and one special character
+         </div>
+                </div>
+
+                  <div class="form-group text-white">
+                <label for="UserRole">UserRole</label>
+               <select
+                ngModel
+                #UserRole="ngModel"
+                type="text" class="form-control">
+
+                <option value="buyer">buyer</option>
+                 <option value="Admin">Admin</option>
+                  <option value="superAdmin">super Admin</option>
+                </select>
+                </div>
+
+                <button mat-raised-button color="accent" class="mb-3">Sign-Up</button>
+            </form>
+            <a href ="Javascript:;"
+             (click)="allReadyHasAccount =true"
+            class=" btn btn-link" class="text-white" >All Ready Have Account</a>
+            </ng-container>
+        </div>
+    </div>
+</main>
