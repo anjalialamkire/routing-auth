@@ -1,8 +1,8 @@
 {
   "name": "routing-auth",
   "version": "0.0.0",
-    "engines": {
-    "node": "18.x"
+  "engines": {
+    "node": "24.x"
   },
   "scripts": {
     "ng": "ng",
@@ -41,4 +41,7 @@
     "karma-jasmine-html-reporter": "~2.0.0",
     "typescript": "~4.7.2"
   }
+  
+
+
 }
